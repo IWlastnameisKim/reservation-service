@@ -1,0 +1,14 @@
+{
+  "name": "reservation-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restful-booker를 호출하는 예약 접수 서비스 (서버 간 통신 API 테스트 실습 대상)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "type": "commonjs"
+}
