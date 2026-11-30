@@ -64,7 +64,7 @@
 
 | 필드 | 규칙 |
 | --- | --- |
-| `guest.firstName`, `guest.lastName` | 비어 있지 않은 문자열 |
+| `guest.firstName`, `guest.lastName` | 공백이 없는, 비어 있지 않은 문자열 (스페이스·탭 등 공백 문자가 하나라도 있으면 거절) |
 | `stay.checkIn`, `stay.checkOut` | `YYYY-MM-DD` 형식의 실제 있는 날짜 |
 | `stay.checkOut` | `checkIn`보다 뒤 (최소 1박) |
 | `price` | 0 이상의 정수 |

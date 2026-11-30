@@ -119,12 +119,12 @@ function toReservation(id, b) {
 
 const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) &&
   new Date(v).toISOString().slice(0, 10) === v; // 2026-02-30 같은 없는 날짜 거름
-const isName = (v) => typeof v === "string" && v.trim().length > 0;
+const isName = (v) => typeof v === "string" && v.length > 0 && !/\s/.test(v); // 공백 문자(스페이스, 탭 등)가 하나도 없어야 함
 
 function validate(r) {
   if (!r || typeof r !== "object") return ["body", "JSON 객체여야 합니다"];
-  if (!r.guest || !isName(r.guest.firstName)) return ["guest.firstName", "비어 있지 않은 문자열이어야 합니다"];
-  if (!isName(r.guest.lastName)) return ["guest.lastName", "비어 있지 않은 문자열이어야 합니다"];
+  if (!r.guest || !isName(r.guest.firstName)) return ["guest.firstName", "공백 없는, 비어 있지 않은 문자열이어야 합니다"];
+  if (!isName(r.guest.lastName)) return ["guest.lastName", "공백 없는, 비어 있지 않은 문자열이어야 합니다"];
   if (!r.stay || !isDate(r.stay.checkIn)) return ["stay.checkIn", "YYYY-MM-DD 형식의 날짜여야 합니다"];
   if (!isDate(r.stay.checkOut)) return ["stay.checkOut", "YYYY-MM-DD 형식의 날짜여야 합니다"];
   if (r.stay.checkOut <= r.stay.checkIn) return ["stay.checkOut", "checkIn보다 뒤여야 합니다 (최소 1박)"];
